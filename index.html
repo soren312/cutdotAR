@@ -22,6 +22,37 @@
 @keyframes finish-spin{from{transform:rotate(-45deg) scale(.4)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.finish-card,.finish-star,#scanFinish{animation:none}}
 dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);width:340px;background:#faf9f6;color:#272821}dialog::backdrop{background:#0008}dialog p{font-size:15px}dialog button{width:100%;border-radius:24px;padding:10px;margin-top:10px;border:1px solid #c9cbbb;background:transparent}dialog button:first-of-type{background:#dce7b3;border:0}@media(max-width:360px){.collection{height:350px}.stamp:nth-child(3){top:157px}.stamp:nth-child(4){top:215px}}
+
+/* 手機版 AR 相機全螢幕修正（2026-12-07）
+   MindAR 會以 a-scene 的父容器 #arSceneHost 計算影像大小；
+   該容器原本沒有高度，導致影片僅出現在上方一小塊。 */
+#arSceneHost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  isolation: isolate;
+}
+#arSceneHost > a-scene {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+#arSceneHost > video {
+  z-index: 1 !important;
+  max-width: none !important;
+}
+#arSceneHost .a-canvas {background: transparent !important;}
+#arSceneHost .a-enter-vr,
+#arSceneHost .a-enter-ar-button,
+#arSceneHost .a-orientation-modal {display: none !important;}
+
 </style></head><body>
 <main id="home"><header><a href="#" class="logo" aria-label="CUTDOT 首頁">CUT<span>•</span><br>DOT<span>✳</span></a><span>EXHIBITION<br>SHAPE HUNT</span></header><section class="intro"><p class="eyebrow">把展場的一角，收進形狀裡。</p><h1>我的集點卡<span id="count">0 / 4</span></h1><p>點選一個形狀，開始尋找它。</p></section><section class="collection" id="collection" aria-label="四個集點圖形"></section><div class="progress"><i id="bar"></i></div><p id="status" class="status" aria-live="polite">還有 4 個形狀，等你發現。</p><section class="text-section"><span class="tag">HOW TO PLAY</span><h2>尋找・對準・收藏</h2><ol><li><b>選一個形狀</b><p>點選上方剪影，在展場裡找到對應圖形。</p></li><li><b>把圖形放進框裡</b><p>允許使用手機相機，將現場圖形對準取景框。</p></li><li><b>自動收藏展場片段</b><p>持續辨識約 0.5 秒後自動擷取畫面，照片會填進該形狀；已收藏的圖形可重新掃描更新照片。</p></li></ol><aside>CUT 圖形辨識測試：目前四個集點欄位共用同一張你提供的粉紅 CUT 圖案。正式展覽請改成四張不同圖卡。</aside></section><section class="text-section"><span class="tag">THE CONCEPT</span><h2>每個視角，都是一片 CUTDOT。</h2><p>從展場裡尋找熟悉的輪廓，用你的視角留下片段。四個形狀、四次發現，拼成只屬於你的展覽記憶。</p></section><footer><span>CUTDOT · 形狀採集計畫</span><button id="reset">清除集點紀錄</button><p>照片僅儲存在此裝置的瀏覽器，不會上傳。清除瀏覽資料或更換裝置後不會保留。</p></footer></main>
 <section id="camera" hidden aria-label="AR 圖形辨識相機">
