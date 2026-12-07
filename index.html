@@ -2,12 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf9f6"><title>CUTDOT｜尋找形狀，收藏展場</title><script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:#272821;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}button,a,label{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #dc588b;outline-offset:5px}main{max-width:440px;margin:auto;background:#faf9f6;min-height:100dvh;padding:0 25px}header{height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d9d1}header>span{font-size:11px;line-height:1.5;letter-spacing:1.5px}.logo{text-decoration:none;color:#e86496;font-weight:1000;font-size:28px;letter-spacing:-3px;line-height:.72;transform:rotate(-5deg)}.logo span{color:#b9cb66}.intro{padding-top:35px}.eyebrow{font-size:13px;color:#6c6d62;margin:0}h1{font-size:28px;letter-spacing:1px;margin:7px 0 0;display:flex;justify-content:space-between;align-items:center}h1 span{font-size:14px;border:1px solid #c8ccbc;border-radius:24px;padding:3px 13px;letter-spacing:2px;font-weight:500}.intro>p:last-child{color:#717265;font-size:14px;margin-top:6px}.collection{height:405px;position:relative;margin-top:20px}.stamp{position:absolute;border:0;padding:0;background:transparent;width:44%;aspect-ratio:1;transition:transform .2s}.stamp:active{transform:scale(.96) rotate(0)!important}.stamp:nth-child(1){top:0;left:0;transform:rotate(7deg)}.stamp:nth-child(2){top:82px;right:0;transform:rotate(-8deg)}.stamp:nth-child(3){top:184px;left:0;transform:rotate(-9deg)}.stamp:nth-child(4){top:253px;right:0;transform:rotate(10deg)}.stamp svg{width:100%;height:100%;overflow:visible}.stamp .shape{fill:#deded7}.stamp text{font-size:13px;fill:#626659;font-weight:600}.stamp .check{fill:#e66696}.stamp image{width:300px;height:340px}.progress{height:3px;background:#dfdfd6;margin-top:15px}.progress i{height:3px;display:block;background:#de6290;width:0;transition:width .4s}.status{font-size:13px;color:#686b5c;margin:12px 0 45px}.text-section{border-top:1px solid #d4d5ca;padding:30px 0}.tag{font-size:10px;letter-spacing:2px;color:#7c8069}h2{font-size:22px;line-height:1.55;margin:8px 0 20px}ol{list-style:none;padding:0;counter-reset:steps}li{padding-left:37px;position:relative;margin:22px 0}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;width:24px;height:24px;background:#e9ecd9;border-radius:50%;text-align:center;font-size:13px}li p{font-size:14px;color:#73756c;margin:3px 0}aside{background:#efeee8;padding:13px 15px;border-radius:8px;font-size:13px;color:#66695d}.text-section>p{font-size:15px;color:#6d7064}footer{padding:20px 0 32px;border-top:1px solid #d4d5ca;font-size:11px;color:#7b7e73}footer button{float:right;background:none;border:0;color:#696e5c;font-size:12px;text-decoration:underline}footer p{clear:both;padding-top:10px}#camera{position:fixed;inset:0;max-width:440px;margin:auto;background:#191b17;color:white;z-index:5;overflow:hidden}#camera[hidden]{visibility:hidden;pointer-events:none}#camera a-scene{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}
+<style>*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:#272821;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}button,a,label{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #dc588b;outline-offset:5px}main{max-width:440px;margin:auto;background:#faf9f6;min-height:100dvh;padding:0 25px}header{height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d9d1}header>span{font-size:11px;line-height:1.5;letter-spacing:1.5px}.logo{display:block;width:clamp(111px,33vw,142px);mix-blend-mode:multiply}
+.logo svg{display:block;width:100%;height:auto}.intro{padding-top:35px}.eyebrow{font-size:13px;color:#6c6d62;margin:0}h1{font-size:28px;letter-spacing:1px;margin:7px 0 0;display:flex;justify-content:space-between;align-items:center}h1 span{font-size:14px;border:1px solid #c8ccbc;border-radius:24px;padding:3px 13px;letter-spacing:2px;font-weight:500}.intro>p:last-child{color:#717265;font-size:14px;margin-top:6px}.collection{height:clamp(315px,94vw,414px);position:relative;margin-top:14px}
+.stamp{position:absolute;border:0;padding:0;background:transparent;width:44%;aspect-ratio:264/268;transition:transform .2s;transform:rotate(var(--tilt))}
+.stamp:active{transform:rotate(var(--tilt)) scale(.96)}
+.stamp:nth-child(1){top:0;left:2%;--tilt:-7deg}
+.stamp:nth-child(2){top:17%;right:1%;--tilt:8deg}
+.stamp:nth-child(3){top:45%;left:0;--tilt:-9deg}
+.stamp:nth-child(4){top:57%;right:2%;--tilt:10deg}
+.stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.stamp text{font-size:23px;fill:#495045;font-weight:600;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}.progress{height:3px;background:#dfdfd6;margin-top:15px}.progress i{height:3px;display:block;background:#de6290;width:0;transition:width .4s}.status{font-size:13px;color:#686b5c;margin:12px 0 45px}.text-section{border-top:1px solid #d4d5ca;padding:30px 0}.tag{font-size:10px;letter-spacing:2px;color:#7c8069}h2{font-size:22px;line-height:1.55;margin:8px 0 20px}ol{list-style:none;padding:0;counter-reset:steps}li{padding-left:37px;position:relative;margin:22px 0}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;width:24px;height:24px;background:#e9ecd9;border-radius:50%;text-align:center;font-size:13px}li p{font-size:14px;color:#73756c;margin:3px 0}aside{background:#efeee8;padding:13px 15px;border-radius:8px;font-size:13px;color:#66695d}.text-section>p{font-size:15px;color:#6d7064}footer{padding:20px 0 32px;border-top:1px solid #d4d5ca;font-size:11px;color:#7b7e73}footer button{float:right;background:none;border:0;color:#696e5c;font-size:12px;text-decoration:underline}footer p{clear:both;padding-top:10px}#camera{position:fixed;inset:0;max-width:440px;margin:auto;background:#191b17;color:white;z-index:5;overflow:hidden}#camera[hidden]{visibility:hidden;pointer-events:none}#camera a-scene{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}
 #camera video{z-index:0}
 #camera .viewfinder{z-index:2;pointer-events:none}
 #camera .camera-bottom{z-index:3;pointer-events:none}
 #camera .camera-bottom button{pointer-events:auto}
-#camera .camera-top{z-index:4}.camera-top{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 20px 15px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0009,transparent)}.camera-top button{width:44px;height:44px;border:1px solid #fff6;border-radius:50%;color:white;background:#0003}.prototype{font-size:12px;border:1px solid #fff7;padding:2px 8px;border-radius:20px}.viewfinder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.viewfinder svg{width:100%;height:100%}.camera-bottom{position:absolute;bottom:0;width:100%;text-align:center;padding:15px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b)}#hint{font-size:15px;margin:0 0 10px}.verify{font-size:14px;color:white;border:1px solid #fff8;border-radius:24px;background:#ffffff1c;padding:8px 20px}.controls{display:flex;align-items:center;justify-content:space-between;margin-top:20px}.upload,.balance{width:85px;font-size:13px}.upload{text-decoration:underline;cursor:pointer}.upload input{display:none}#shutter{border:2px solid white;background:transparent;width:74px;height:74px;border-radius:50%;padding:5px}#shutter span{display:block;width:100%;height:100%;background:white;border-radius:50%}#shutter:disabled{opacity:.35}#shutter:enabled span{background:#cee47d}.note{font-size:12px;color:#fff9;margin:15px 0 0}.camera-bottom .note{margin:10px 0 0}
+#camera .camera-top{z-index:4}.camera-top{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 20px 15px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0009,transparent)}.camera-top button{width:44px;height:44px;border:1px solid #fff6;border-radius:50%;color:white;background:#0003}.prototype{font-size:12px;border:1px solid #fff7;padding:2px 8px;border-radius:20px}.viewfinder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.viewfinder svg{width:100%;height:100%;overflow:visible}.camera-bottom{position:absolute;bottom:0;width:100%;text-align:center;padding:15px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b)}#hint{font-size:15px;margin:0 0 10px}.verify{font-size:14px;color:white;border:1px solid #fff8;border-radius:24px;background:#ffffff1c;padding:8px 20px}.controls{display:flex;align-items:center;justify-content:space-between;margin-top:20px}.upload,.balance{width:85px;font-size:13px}.upload{text-decoration:underline;cursor:pointer}.upload input{display:none}#shutter{border:2px solid white;background:transparent;width:74px;height:74px;border-radius:50%;padding:5px}#shutter span{display:block;width:100%;height:100%;background:white;border-radius:50%}#shutter:disabled{opacity:.35}#shutter:enabled span{background:#cee47d}.note{font-size:12px;color:#fff9;margin:15px 0 0}.camera-bottom .note{margin:10px 0 0}
 .camera-top .prototype{white-space:nowrap}
 #scanStatus{font-size:13px;margin-top:8px;color:#e8edce}
 #retryScan{display:none;margin:10px auto 0;border:1px solid #fff8;border-radius:99px;padding:8px 16px;background:#ffffff26;color:white}
@@ -21,8 +31,7 @@
 @keyframes finish-pop{from{transform:translateY(26px) scale(.87);opacity:0}to{transform:none;opacity:1}}
 @keyframes finish-spin{from{transform:rotate(-45deg) scale(.4)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.finish-card,.finish-star,#scanFinish{animation:none}}
-dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);width:340px;background:#faf9f6;color:#272821}dialog::backdrop{background:#0008}dialog p{font-size:15px}dialog button{width:100%;border-radius:24px;padding:10px;margin-top:10px;border:1px solid #c9cbbb;background:transparent}dialog button:first-of-type{background:#dce7b3;border:0}@media(max-width:360px){.collection{height:350px}.stamp:nth-child(3){top:157px}.stamp:nth-child(4){top:215px}}
-
+dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);width:340px;background:#faf9f6;color:#272821}dialog::backdrop{background:#0008}dialog p{font-size:15px}dialog button{width:100%;border-radius:24px;padding:10px;margin-top:10px;border:1px solid #c9cbbb;background:transparent}dialog button:first-of-type{background:#dce7b3;border:0}
 /* 手機版 AR 相機全螢幕修正（2026-12-07）
    MindAR 會以 a-scene 的父容器 #arSceneHost 計算影像大小；
    該容器原本沒有高度，導致影片僅出現在上方一小塊。 */
@@ -54,7 +63,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
 #arSceneHost .a-orientation-modal {display: none !important;}
 
 </style></head><body>
-<main id="home"><header><a href="#" class="logo" aria-label="CUTDOT 首頁">CUT<span>•</span><br>DOT<span>✳</span></a><span>EXHIBITION<br>SHAPE HUNT</span></header><section class="intro"><p class="eyebrow">把展場的一角，收進形狀裡。</p><h1>我的集點卡<span id="count">0 / 4</span></h1><p>點選一個形狀，開始尋找它。</p></section><section class="collection" id="collection" aria-label="四個集點圖形"></section><div class="progress"><i id="bar"></i></div><p id="status" class="status" aria-live="polite">還有 4 個形狀，等你發現。</p><section class="text-section"><span class="tag">HOW TO PLAY</span><h2>尋找・對準・收藏</h2><ol><li><b>選一個形狀</b><p>點選上方剪影，在展場裡找到對應圖形。</p></li><li><b>把圖形放進框裡</b><p>允許使用手機相機，將現場圖形對準取景框。</p></li><li><b>自動收藏展場片段</b><p>持續辨識約 0.5 秒後自動擷取畫面，照片會填進該形狀；已收藏的圖形可重新掃描更新照片。</p></li></ol><aside>CUT 圖形辨識測試：目前四個集點欄位共用同一張你提供的粉紅 CUT 圖案。正式展覽請改成四張不同圖卡。</aside></section><section class="text-section"><span class="tag">THE CONCEPT</span><h2>每個視角，都是一片 CUTDOT。</h2><p>從展場裡尋找熟悉的輪廓，用你的視角留下片段。四個形狀、四次發現，拼成只屬於你的展覽記憶。</p></section><footer><span>CUTDOT · 形狀採集計畫</span><button id="reset">清除集點紀錄</button><p>照片僅儲存在此裝置的瀏覽器，不會上傳。清除瀏覽資料或更換裝置後不會保留。</p></footer></main>
+<main id="home"><header><a href="#" class="logo" aria-label="CUTDOT 首頁"><svg viewBox="158 151 1302 426" aria-hidden="true"><image href="./cut-target.jpg" width="1618" height="729"/></svg></a><span>EXHIBITION<br>SHAPE HUNT</span></header><section class="intro"><p class="eyebrow">把展場的一角，收進形狀裡。</p><h1>我的集點卡<span id="count">0 / 4</span></h1><p>點選一個形狀，開始尋找它。</p></section><section class="collection" id="collection" aria-label="四個集點圖形"></section><div class="progress"><i id="bar"></i></div><p id="status" class="status" aria-live="polite">還有 4 個形狀，等你發現。</p><section class="text-section"><span class="tag">HOW TO PLAY</span><h2>尋找・對準・收藏</h2><ol><li><b>選一個形狀</b><p>點選上方剪影，在展場裡找到對應圖形。</p></li><li><b>把圖形放進框裡</b><p>允許使用手機相機，將現場圖形對準取景框。</p></li><li><b>自動收藏展場片段</b><p>持續辨識約 0.5 秒後自動擷取畫面，照片會填進該形狀；已收藏的圖形可重新掃描更新照片。</p></li></ol><aside id="demoNotice" hidden>測試版：四個集點目前都掃描粉紅 CUT 圖案。</aside></section><section class="text-section"><span class="tag">THE CONCEPT</span><h2>每個視角，都是一片 CUTDOT。</h2><p>從展場裡尋找熟悉的輪廓，用你的視角留下片段。四個形狀、四次發現，拼成只屬於你的展覽記憶。</p></section><footer><span>CUTDOT · 形狀採集計畫</span><button id="reset">清除集點紀錄</button><p>照片僅儲存在此裝置的瀏覽器，不會上傳。清除瀏覽資料或更換裝置後不會保留。</p></footer></main>
 <section id="camera" hidden aria-label="AR 圖形辨識相機">
   <div id="arSceneHost" aria-hidden="true"></div>
   <div class="camera-top">
@@ -63,7 +72,30 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
     <span class="prototype">AR 自動集點</span>
   </div>
   <div class="viewfinder" aria-hidden="true">
-    <svg viewBox="0 0 300 340"><defs><mask id="hole"><rect width="300" height="340" fill="white"/><path id="maskPath" fill="black"/></mask></defs><rect width="300" height="340" fill="#000" opacity=".58" mask="url(#hole)"/><path id="outline" fill="none" stroke="white" stroke-width="2" stroke-dasharray="7 6"/></svg>
+    <svg viewBox="0 0 300 340">
+      <defs>
+        <image id="guideShape"/>
+        <filter id="guideCutout" x="-10%" y="-10%" width="120%" height="120%">
+          <feFlood flood-color="black" result="black"/>
+          <feComposite in="black" in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="guideBorder" x="-10%" y="-10%" width="120%" height="120%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="outer"/>
+          <feMorphology in="SourceAlpha" operator="erode" radius="1.3" result="inner"/>
+          <feComposite in="outer" in2="inner" operator="out" result="edge"/>
+          <feFlood id="guideColor" flood-color="white" result="color"/>
+          <feComposite in="color" in2="edge" operator="in"/>
+        </filter>
+        <mask id="hole" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2300" height="2340">
+          <rect x="-1000" y="-1000" width="2300" height="2340" fill="white"/>
+          <use id="exhibitionHole" href="#guideShape" filter="url(#guideCutout)"/>
+          <rect id="demoHole" x="24" y="113" width="252" height="114" rx="10" fill="black"/>
+        </mask>
+      </defs>
+      <rect x="-1000" y="-1000" width="2300" height="2340" fill="#000" opacity=".58" mask="url(#hole)"/>
+      <use id="exhibitionOutline" href="#guideShape" filter="url(#guideBorder)"/>
+      <rect id="demoOutline" x="24" y="113" width="252" height="114" rx="10" fill="none" stroke="white" stroke-width="2" stroke-dasharray="7 6"/>
+    </svg>
   </div>
   <div class="camera-bottom">
     <p id="hint" role="status" aria-live="polite">正在啟動 AR 辨識…</p>
@@ -75,14 +107,45 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
     <div class="finish-card"><div class="finish-star" aria-hidden="true">✳</div><h2 id="finishTitle">集點成功！</h2><p id="finishText">展場片段已收藏</p></div>
   </div>
 </section>
-<dialog id="saved"><h2>已經收藏這個形狀</h2><p>重新掃描後會覆蓋舊照片，集點數不會增加。</p><button id="retake">重新掃描更新照片</button><button id="cancel">保留原本照片</button></dialog><script>
-// Original CUTDOT shape geometry, names and layout preserved from the uploaded prototype.
-const paths=["M55 280V145a95 95 0 0 1 190 0v135Z","M150 38C177 38 192 65 193 87L234 72 224 114C285 125 285 194 229 207L240 250 197 236C190 295 120 295 105 241L63 254 73 211C17 198 17 134 72 117L60 73 106 89C109 60 125 38 150 38Z","M80 61C117 37 132 85 166 67 205 26 255 62 236 106 213 146 269 161 246 206 226 249 193 217 166 238 129 280 82 261 88 219 97 184 39 192 42 149 43 119 79 122 67 94 61 80 65 70 80 61Z","M150 32 185 117 273 150 189 184 151 277 116 192 29 154 115 118Z"];
-const names=['拱門','花朵','拼片','星芒'];
-// CUT logo target: four collection slots temporarily scan the SAME target image.
-// Optional local targets.mind, if present, is used directly; otherwise compile the image
-// in this browser (slow on some devices). See README and /build-target.html.
-const DEMO_MODE = true;
+<dialog id="saved"><h2>已經收藏這個形狀</h2><p>重新掃描後會覆蓋舊照片，集點數不會增加。</p><button id="retake">重新掃描更新照片</button><button id="cancel">保留原本照片</button></dialog><script src="./scan-targets.js"></script>
+<script>
+// Source image dimensions and visible alpha bounds, used to size the supplied art by its silhouette.
+const stampShapes = [
+  {name:'拱門', file:'arch',   size:[1068,1067], bounds:[348,372,372,323], width:228},
+  {name:'花朵', file:'flower', size:[1067,1067], bounds:[319,319,429,429], width:219},
+  {name:'拼片', file:'puzzle', size:[512,512],   bounds:[178,163,170,170], width:224},
+  {name:'星芒', file:'star',   size:[512,512],   bounds:[164,165,184,182], width:227},
+];
+const names = stampShapes.map(shape => shape.name);
+
+function stampImage(shape) {
+  const [left,top,width,height] = shape.bounds;
+  const scale = shape.width / width;
+  const x = 150 - (left + width / 2) * scale;
+  const y = 170 - (top + height / 2) * scale;
+  return {
+    href: `./stamp-${shape.file}.png`,
+    x,
+    y,
+    width: shape.size[0] * scale,
+    height: shape.size[1] * scale,
+  };
+}
+
+function setGuide(shape) {
+  for (const [name,value] of Object.entries(stampImage(shape))) {
+    $('guideShape').setAttribute(name,value);
+  }
+  for (const id of ['demoHole','demoOutline']) $(id).style.display = isSharedTarget ? '' : 'none';
+  for (const id of ['exhibitionHole','exhibitionOutline']) $(id).style.display = isSharedTarget ? 'none' : '';
+  setGuideColor('white');
+}
+
+function setGuideColor(color) {
+  $('demoOutline').setAttribute('stroke',color);
+  $('guideColor').setAttribute('flood-color',color);
+}
+
 const STABLE_MS = 550;
 const PHOTO_KEY = 'cutdot-v1'; // Reuse the existing prototype's saved photos.
 const $=id=>document.getElementById(id);
@@ -96,23 +159,29 @@ function clearTimers(){
   if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}
 }
 function render(){
-  const n=Array.from({length:4},(_,i)=>Boolean(stamps[i])).filter(Boolean).length;
+  const n=Array.from({length:stampShapes.length},(_,i)=>Boolean(stamps[i])).filter(Boolean).length;
   $('count').textContent=`${n} / 4`;
   $('bar').style.width=`${n*25}%`;
   $('status').textContent=n===4?'全部收藏完成！這是屬於你的展場記憶。':`還有 ${4-n} 個形狀，等你發現。`;
   $('collection').replaceChildren();
-  paths.forEach((p,i)=>{
+  stampShapes.forEach((shape,i)=>{
     const b=document.createElement('button');b.className='stamp';
     b.setAttribute('aria-label',`${names[i]}：${stamps[i]?'已集點，點選可重新掃描':'尚未集點，開始尋找'}`);
-    b.innerHTML=`<svg viewBox="0 0 300 340"><defs><clipPath id="clip${i}"><path d="${p}"/></clipPath></defs><path class="shape" d="${p}"/>${stamps[i]?`<image clip-path="url(#clip${i})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="150" y="168" text-anchor="middle">${names[i]} ＋</text>`}</svg>`;
-    if(stamps[i]) b.querySelector('image').setAttribute('href',stamps[i]);
+    const image = Object.entries(stampImage(shape)).map(([key,value])=>`${key}="${value}"`).join(' ');
+    b.innerHTML=`<svg viewBox="18 36 264 268" aria-hidden="true">${stamps[i]
+      ? `<defs><mask id="stamp-mask-${i}" mask-type="alpha"><image ${image}/></mask></defs>
+         <rect width="300" height="340" fill="#d9d9d9" mask="url(#stamp-mask-${i})"/>
+         <image class="stamp-photo" width="300" height="340" mask="url(#stamp-mask-${i})" preserveAspectRatio="xMidYMid slice"/>`
+      : `<image ${image}/><text x="150" y="170" text-anchor="middle" dominant-baseline="central">${shape.name} ＋</text>`
+    }</svg>`;
+    if(stamps[i]) b.querySelector('.stamp-photo').setAttribute('href',stamps[i]);
     b.onclick=()=>{active=i;if(stamps[i])$('saved').showModal();else openCamera();};
     $('collection').append(b);
   });
 }
 function resetIndicator(){
-  $('outline').setAttribute('stroke','white');
-  $('hint').textContent='將圖案對準鏡頭內的剪影';
+  setGuideColor('white');
+  $('hint').textContent=isSharedTarget?'將粉紅 CUT 圖案對準取景框':'將圖案對準鏡頭內的剪影';
   $('scanStatus').textContent='保持圖案清晰，辨識約 0.5 秒後自動擷取';
 }
 function stopAR(){
@@ -129,9 +198,9 @@ let targetURL=null, loadingTarget=null, scenePromise=null;
 function showTargetProgress(message){
   if(!$('camera').hidden && !scanning) $('hint').textContent=message;
 }
-async function loadCutTargetImage(){
+async function loadTargetImage(source){
   const image = new Image();
-  image.src='./cut-target.jpg';
+  image.src=source;
   await image.decode();
   return image;
 }
@@ -139,24 +208,22 @@ async function prepareTarget(){
   if(targetURL) return targetURL;
   if(loadingTarget) return loadingTarget;
   loadingTarget=(async()=>{
-    // A pre-compiled file is strongly preferred for a real exhibit. The built-in
-    // browser compiler is a convenience for the one-image demo only.
     try{
-      const response=await fetch('./targets.mind',{cache:'no-cache'});
+      const response=await fetch(`./${compiledTargetFile}`,{cache:'no-cache'});
       if(response.ok){
         const contentType=response.headers.get('content-type')||'';
         if(!contentType.includes('text/html')){
-          targetURL='./targets.mind';
+          targetURL=`./${compiledTargetFile}`;
           return targetURL;
         }
       }
     }catch(e){/* continue with local image compilation */}
     const Compiler=window.MINDAR?.IMAGE?.Compiler;
     if(!Compiler) throw new Error('MindAR Compiler did not load');
-    showTargetProgress('第一次使用：正在建立 CUT 圖案辨識資料…');
+    showTargetProgress('第一次使用：正在建立圖案辨識資料…');
     const compiler=new Compiler();
-    const img=await loadCutTargetImage();
-    await compiler.compileImageTargets([img], progress=>{
+    const images=await Promise.all(scanTargetImages.map(loadTargetImage));
+    await compiler.compileImageTargets(images, progress=>{
       if(Number.isFinite(progress)) showTargetProgress(`正在準備圖形辨識… ${Math.round(progress)}%`);
     });
     const buffer=await compiler.exportData();
@@ -181,15 +248,20 @@ async function ensureARLoaded(){
       scene.setAttribute('renderer','colorManagement: true, physicallyCorrectLights: true');
       scene.setAttribute('vr-mode-ui','enabled: false');
       scene.setAttribute('device-orientation-permission-ui','enabled: false');
-      scene.innerHTML='<a-camera position="0 0 0" look-controls="enabled: false"></a-camera><a-entity id="arTarget0" mindar-image-target="targetIndex: 0"></a-entity>';
+      scene.innerHTML='<a-camera position="0 0 0" look-controls="enabled: false"></a-camera>';
+      scanTargetImages.forEach((source,index)=>{
+        const target=document.createElement('a-entity');
+        target.setAttribute('mindar-image-target',`targetIndex: ${index}`);
+        target.addEventListener('targetFound',()=>onFound(index));
+        target.addEventListener('targetLost',()=>onLost(index));
+        scene.appendChild(target);
+      });
       // Attach event listeners before adding the scene, so early events aren't missed.
       const loaded=new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(new Error('AR scene did not load')),25000);
         scene.addEventListener('loaded',()=>{clearTimeout(timer);resolve();},{once:true});
       });
       $('arSceneHost').appendChild(scene);
-      $('arTarget0').addEventListener('targetFound',()=>onFound(0));
-      $('arTarget0').addEventListener('targetLost',()=>onLost(0));
       scene.addEventListener('arError',()=>{
         if($('camera').hidden)return;
         scanning=false;clearTimers();
@@ -214,10 +286,9 @@ async function openCamera(){
   $('camera').hidden=false;$('scanFinish').hidden=true;
   $('retryScan').style.display='none';
   $('cameraTitle').textContent=`尋找${names[active]}`;
-  $('maskPath').setAttribute('d',paths[active]);$('outline').setAttribute('d',paths[active]);
-  $('outline').setAttribute('stroke','white');
+  setGuide(stampShapes[active]);
   $('hint').textContent='正在啟動 AR 相機…';
-  $('scanStatus').textContent='請對準粉紅色 CUT 圖案（四個集點欄位共用）';
+  $('scanStatus').textContent=isSharedTarget?'目前四個集點共用粉紅 CUT 圖案':'請對準這個集點對應的展場圖卡';
   document.body.style.overflow='hidden';
   try{
     await ensureARLoaded();
@@ -233,16 +304,16 @@ async function openCamera(){
     if(token!==sessionToken)return;
     scanning=false;
     $('hint').textContent='無法啟動相機或辨識系統';
-    $('scanStatus').textContent='請確認 HTTPS、相機權限及網路連線；首次辨識資料建立需要較久。若仍失敗，請先用 /build-target.html 建立 targets.mind。';
+    $('scanStatus').textContent='請確認 HTTPS、相機權限及網路連線；首次辨識資料建立需要較久。若仍失敗，請先用 build-target.html 建立辨識檔。';
     $('retryScan').style.display='inline-block';
     console.error('AR failed to start',err);
   }
 }
 function onFound(targetIndex){
-  if(!DEMO_MODE && active!==targetIndex) return;
+  if(!isSharedTarget && active!==targetIndex) return;
   if(!scanning||capturing||targetVisible||$('camera').hidden)return;
   targetVisible=true;
-  $('outline').setAttribute('stroke','#cee47d');
+  setGuideColor('#cee47d');
   $('hint').textContent='已辨識成功，請保持穩定…';
   // If tracking drops before the timer fires, the capture is cancelled.
   stableTimer=setTimeout(()=>{
@@ -252,7 +323,7 @@ function onFound(targetIndex){
   },STABLE_MS);
 }
 function onLost(targetIndex){
-  if(!DEMO_MODE && active!==targetIndex)return;
+  if(!isSharedTarget && active!==targetIndex)return;
   targetVisible=false;
   if(stableTimer!==null){clearTimeout(stableTimer);stableTimer=null;}
   if(!capturing && scanning)resetIndicator();
@@ -291,7 +362,7 @@ function captureAutomatically(){
     console.error('Auto capture error',err);
     capturing=false;
     targetVisible=false;
-    $('outline').setAttribute('stroke','white');
+    setGuideColor('white');
     $('hint').textContent=err?.name==='QuotaExceededError'?'裝置儲存空間不足，請清除舊照片':'擷取失敗，請移開圖卡再重新對準';
     $('scanStatus').textContent='原照片仍保留，尚未更動集點紀錄';
   }
@@ -309,5 +380,6 @@ $('reset').onclick=()=>{
 window.addEventListener('pagehide',()=>{
   scanning=false;targetVisible=false;clearTimers();stopAR();
 });
+$('demoNotice').hidden=!isSharedTarget;
 render();
 </script></body></html>
