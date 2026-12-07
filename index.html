@@ -63,7 +63,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
 #arSceneHost .a-orientation-modal {display: none !important;}
 
 </style></head><body>
-<main id="home"><header><a href="#" class="logo" aria-label="CUTDOT 首頁"><svg viewBox="158 151 1302 426" aria-hidden="true"><image href="./cut-target.jpg" width="1618" height="729"/></svg></a><span>EXHIBITION<br>SHAPE HUNT</span></header><section class="intro"><p class="eyebrow">把展場的一角，收進形狀裡。</p><h1>我的集點卡<span id="count">0 / 4</span></h1><p>點選一個形狀，開始尋找它。</p></section><section class="collection" id="collection" aria-label="四個集點圖形"></section><div class="progress"><i id="bar"></i></div><p id="status" class="status" aria-live="polite">還有 4 個形狀，等你發現。</p><section class="text-section"><span class="tag">HOW TO PLAY</span><h2>尋找・對準・收藏</h2><ol><li><b>選一個形狀</b><p>點選上方剪影，在展場裡找到對應圖形。</p></li><li><b>把圖形放進框裡</b><p>允許使用手機相機，將現場圖形對準取景框。</p></li><li><b>自動收藏展場片段</b><p>持續辨識約 0.5 秒後自動擷取畫面，照片會填進該形狀；已收藏的圖形可重新掃描更新照片。</p></li></ol><aside id="demoNotice" hidden>測試版：四個集點目前都掃描粉紅 CUT 圖案。</aside></section><section class="text-section"><span class="tag">THE CONCEPT</span><h2>每個視角，都是一片 CUTDOT。</h2><p>從展場裡尋找熟悉的輪廓，用你的視角留下片段。四個形狀、四次發現，拼成只屬於你的展覽記憶。</p></section><footer><span>CUTDOT · 形狀採集計畫</span><button id="reset">清除集點紀錄</button><p>照片僅儲存在此裝置的瀏覽器，不會上傳。清除瀏覽資料或更換裝置後不會保留。</p></footer></main>
+<main id="home"><header><a href="#" class="logo" aria-label="CUTDOT 首頁"><svg viewBox="158 151 1302 426" aria-hidden="true"><image href="./assets/cut-target.jpg" width="1618" height="729"/></svg></a><span>EXHIBITION<br>SHAPE HUNT</span></header><section class="intro"><p class="eyebrow">把展場的一角，收進形狀裡。</p><h1>我的集點卡<span id="count">0 / 4</span></h1><p>點選一個形狀，開始尋找它。</p></section><section class="collection" id="collection" aria-label="四個集點圖形"></section><div class="progress"><i id="bar"></i></div><p id="status" class="status" aria-live="polite">還有 4 個形狀，等你發現。</p><section class="text-section"><span class="tag">HOW TO PLAY</span><h2>尋找・對準・收藏</h2><ol><li><b>選一個形狀</b><p>點選上方剪影，在展場裡找到對應圖形。</p></li><li><b>把圖形放進框裡</b><p>允許使用手機相機，將現場圖形對準取景框。</p></li><li><b>自動收藏展場片段</b><p>持續辨識約 0.5 秒後自動擷取畫面，照片會填進該形狀；已收藏的圖形可重新掃描更新照片。</p></li></ol><aside id="demoNotice" hidden>測試版：四個集點目前都掃描粉紅 CUT 圖案。</aside></section><section class="text-section"><span class="tag">THE CONCEPT</span><h2>每個視角，都是一片 CUTDOT。</h2><p>從展場裡尋找熟悉的輪廓，用你的視角留下片段。四個形狀、四次發現，拼成只屬於你的展覽記憶。</p></section><footer><span>CUTDOT · 形狀採集計畫</span><button id="reset">清除集點紀錄</button><p>照片僅儲存在此裝置的瀏覽器，不會上傳。清除瀏覽資料或更換裝置後不會保留。</p></footer></main>
 <section id="camera" hidden aria-label="AR 圖形辨識相機">
   <div id="arSceneHost" aria-hidden="true"></div>
   <div class="camera-top">
@@ -124,7 +124,7 @@ function stampImage(shape) {
   const x = 150 - (left + width / 2) * scale;
   const y = 170 - (top + height / 2) * scale;
   return {
-    href: `./stamp-${shape.file}.png`,
+    href: `./assets/stamp-${shape.file}.png`,
     x,
     y,
     width: shape.size[0] * scale,
