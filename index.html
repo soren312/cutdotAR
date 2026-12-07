@@ -91,7 +91,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
           <use href="#guideShape" filter="url(#guideCutout)"/>
         </mask>
       </defs>
-      <rect x="-1000" y="-1000" width="2300" height="2340" fill="#000" opacity=".58" mask="url(#hole)"/>
+      <rect x="-1000" y="-1000" width="2300" height="2340" fill="#000" opacity=".32" mask="url(#hole)"/>
       <use href="#guideShape" filter="url(#guideBorder)"/>
     </svg>
   </div>
@@ -296,6 +296,30 @@ async function ensureARLoaded(){
   try{return await scenePromise;}
   catch(err){scenePromise=null;throw err;}
 }
+function startARWithPreferredResolution(system){
+  const media = navigator.mediaDevices;
+  if(!media?.getUserMedia) return system.start();
+
+  // MindAR 1.2.5 requests the stream synchronously in start() and uses
+  // the resulting video dimensions to initialize its tracker.
+  const getUserMedia = media.getUserMedia;
+  const originalDescriptor = Object.getOwnPropertyDescriptor(media, 'getUserMedia');
+  media.getUserMedia = constraints => getUserMedia.call(media, {
+    ...constraints,
+    video: {
+      ...constraints.video,
+      width: {ideal: 1280},
+      height: {ideal: 720},
+    },
+  });
+  try {
+    return system.start();
+  } finally {
+    if(originalDescriptor) Object.defineProperty(media, 'getUserMedia', originalDescriptor);
+    else delete media.getUserMedia;
+  }
+}
+
 async function openCamera(){
   const token=++sessionToken;
   clearTimers();scanning=false;capturing=false;targetVisible=false;
@@ -312,8 +336,7 @@ async function openCamera(){
     if(token!==sessionToken)return;
     arSystem=$('arScene').systems['mindar-image-system'];
     if(!arSystem)throw new Error('No MindAR image system');
-    // MindAR acquires and displays the camera; do not open another getUserMedia stream.
-    await arSystem.start();
+    await startARWithPreferredResolution(arSystem);
     if(token!==sessionToken){stopAR();return;}
     scanning=true;
     resetIndicator();
@@ -352,9 +375,11 @@ function captureVideoFrame(video){
   let cropW=w,cropH=w/ratio;
   if(cropH>h){cropH=h;cropW=h*ratio;}
   cropW/=cameraZoom;cropH/=cameraZoom;
-  const canvas=document.createElement('canvas');canvas.width=540;canvas.height=612;
-  canvas.getContext('2d').drawImage(video,(w-cropW)/2,(h-cropH)/2,cropW,cropH,0,0,540,612);
-  return canvas.toDataURL('image/jpeg',.72);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.floor(Math.min(810,cropW)));
+  canvas.height=Math.max(1,Math.floor(Math.min(918,cropH)));
+  canvas.getContext('2d').drawImage(video,(w-cropW)/2,(h-cropH)/2,cropW,cropH,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',.85);
 }
 function captureAutomatically(){
   capturing=true;
