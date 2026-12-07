@@ -3,13 +3,9 @@
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <style>*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:#272821;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}button,a,label{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #dc588b;outline-offset:5px}main{max-width:440px;margin:auto;background:#faf9f6;min-height:100dvh;padding:0 25px}header{height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d9d1}header>span{font-size:11px;line-height:1.5;letter-spacing:1.5px}.logo{display:block;width:clamp(111px,33vw,142px);mix-blend-mode:multiply}
-.logo svg{display:block;width:100%;height:auto}.intro{padding-top:35px}.eyebrow{font-size:13px;color:#6c6d62;margin:0}h1{font-size:28px;letter-spacing:1px;margin:7px 0 0;display:flex;justify-content:space-between;align-items:center}h1 span{font-size:14px;border:1px solid #c8ccbc;border-radius:24px;padding:3px 13px;letter-spacing:2px;font-weight:500}.intro>p:last-child{color:#717265;font-size:14px;margin-top:6px}.collection{height:clamp(315px,94vw,414px);position:relative;margin-top:14px}
-.stamp{position:absolute;border:0;padding:0;background:transparent;width:44%;aspect-ratio:264/268;transition:transform .2s;transform:rotate(var(--tilt))}
-.stamp:active{transform:rotate(var(--tilt)) scale(.96)}
-.stamp:nth-child(1){top:0;left:2%;--tilt:-7deg}
-.stamp:nth-child(2){top:17%;right:1%;--tilt:8deg}
-.stamp:nth-child(3){top:45%;left:0;--tilt:-9deg}
-.stamp:nth-child(4){top:57%;right:2%;--tilt:10deg}
+.logo svg{display:block;width:100%;height:auto}.intro{padding-top:35px}.eyebrow{font-size:13px;color:#6c6d62;margin:0}h1{font-size:28px;letter-spacing:1px;margin:7px 0 0;display:flex;justify-content:space-between;align-items:center}h1 span{font-size:14px;border:1px solid #c8ccbc;border-radius:24px;padding:3px 13px;letter-spacing:2px;font-weight:500}.intro>p:last-child{color:#717265;font-size:14px;margin-top:6px}.collection{aspect-ratio:881 / 1284;position:relative;margin-top:14px}
+.stamp{position:absolute;border:0;padding:0;background:transparent;width:45%;aspect-ratio:264/268;transition:transform .2s;transform:translate(-50%,-50%) rotate(var(--tilt))}
+.stamp:active{transform:translate(-50%,-50%) rotate(var(--tilt)) scale(.96)}
 .stamp svg{display:block;width:100%;height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.stamp{transition:none}}.progress{height:3px;background:#dfdfd6;margin-top:15px}.progress i{height:3px;display:block;background:#de6290;width:0;transition:width .4s}.status{font-size:13px;color:#686b5c;margin:12px 0 45px}.text-section{border-top:1px solid #d4d5ca;padding:30px 0}.tag{font-size:10px;letter-spacing:2px;color:#7c8069}h2{font-size:22px;line-height:1.55;margin:8px 0 20px}ol{list-style:none;padding:0;counter-reset:steps}li{padding-left:37px;position:relative;margin:22px 0}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;width:24px;height:24px;background:#e9ecd9;border-radius:50%;text-align:center;font-size:13px}li p{font-size:14px;color:#73756c;margin:3px 0}aside{background:#efeee8;padding:13px 15px;border-radius:8px;font-size:13px;color:#66695d}.text-section>p{font-size:15px;color:#6d7064}footer{padding:20px 0 32px;border-top:1px solid #d4d5ca;font-size:11px;color:#7b7e73}footer button{float:right;background:none;border:0;color:#696e5c;font-size:12px;text-decoration:underline}footer p{clear:both;padding-top:10px}#camera{position:fixed;inset:0;max-width:440px;margin:auto;background:#191b17;color:white;z-index:5;overflow:hidden}#camera[hidden]{visibility:hidden;pointer-events:none}#camera a-scene{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}
 #camera{touch-action:none}
@@ -74,17 +70,10 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
   <div class="viewfinder" aria-hidden="true">
     <svg viewBox="0 0 300 340">
       <defs>
-        <image id="guideShape"/>
+        <path id="guideShape"/>
         <filter id="guideCutout" x="-10%" y="-10%" width="120%" height="120%">
           <feFlood flood-color="black" result="black"/>
           <feComposite in="black" in2="SourceAlpha" operator="in"/>
-        </filter>
-        <filter id="guideBorder" x="-10%" y="-10%" width="120%" height="120%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="outer"/>
-          <feMorphology in="SourceAlpha" operator="erode" radius="1.3" result="inner"/>
-          <feComposite in="outer" in2="inner" operator="out" result="edge"/>
-          <feFlood id="guideColor" flood-color="white" result="color"/>
-          <feComposite in="color" in2="edge" operator="in"/>
         </filter>
         <mask id="hole" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2300" height="2340">
           <rect x="-1000" y="-1000" width="2300" height="2340" fill="white"/>
@@ -92,7 +81,7 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
         </mask>
       </defs>
       <rect x="-1000" y="-1000" width="2300" height="2340" fill="#000" opacity=".32" mask="url(#hole)"/>
-      <use href="#guideShape" filter="url(#guideBorder)"/>
+      <use id="guideOutline" href="#guideShape" fill="none" stroke="white" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
     </svg>
   </div>
   <div class="camera-bottom">
@@ -109,10 +98,14 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
 <script>
 // Source image dimensions and visible alpha bounds, used to size the supplied art by its silhouette.
 const stampShapes = [
-  {name:'拱門', file:'arch',   size:[1068,1067], bounds:[348,372,372,323], width:228},
-  {name:'花朵', file:'flower', size:[1067,1067], bounds:[319,319,429,429], width:219},
-  {name:'拼片', file:'puzzle', size:[512,512],   bounds:[178,163,170,170], width:224},
-  {name:'星芒', file:'star',   size:[512,512],   bounds:[164,165,184,182], width:227},
+  {name:'拱門', file:'arch',   size:[1068,1067], bounds:[348,372,372,323], width:228, x:30, y:20, tilt:6, cardWidth:44,
+   outline:'M36.0,224.2 L36.0,167.9 L38.5,153.8 L44.6,136.0 L58.1,113.9 L72.8,98.6 L91.2,85.7 L107.1,78.4 L133.5,71.6 L161.0,71.0 L179.4,74.1 L199.0,80.8 L221.1,93.7 L238.9,110.2 L251.7,128.6 L257.9,142.1 L261.5,153.8 L264.0,167.9 L264.0,269.0 L36.0,269.0 Z'},
+  {name:'花朵', file:'flower', size:[1067,1067], bounds:[319,319,429,429], width:219, x:74, y:41, tilt:0, cardWidth:49,
+   outline:'M203.3,92.7 L236.0,83.0 L237.0,83.5 L222.7,131.5 L236.0,134.0 L246.2,140.1 L253.9,148.8 L259.0,161.6 L259.5,172.8 L258.5,178.9 L251.8,192.2 L245.2,198.8 L236.5,203.9 L229.9,206.0 L222.2,206.5 L237.0,256.5 L188.5,242.7 L186.5,254.5 L178.8,267.2 L171.7,273.4 L166.1,276.4 L152.3,279.5 L144.6,279.0 L137.0,276.9 L126.8,270.8 L121.7,265.7 L117.1,258.6 L114.0,249.4 L113.5,242.2 L63.5,256.5 L77.3,208.0 L66.0,206.5 L54.8,200.4 L46.1,190.7 L41.5,180.0 L40.5,171.8 L41.5,161.6 L48.2,147.8 L54.8,141.2 L64.5,135.5 L72.7,133.5 L77.8,133.5 L63.5,83.0 L112.0,97.3 L112.0,92.7 L114.0,84.5 L119.1,75.3 L123.7,70.2 L129.8,65.6 L139.5,61.5 L153.3,60.5 L158.9,61.5 L168.6,65.6 L177.3,72.8 L184.5,84.5 L186.5,92.2 L186.5,97.8 Z'},
+  {name:'拼片', file:'puzzle', size:[512,512],   bounds:[178,163,170,170], width:224, x:27, y:63, tilt:-14, cardWidth:47,
+   outline:'M246.2,137.1 L235.6,152.9 L233.0,172.6 L237.0,187.1 L258.0,213.5 L262.0,237.2 L256.7,255.6 L240.9,272.8 L225.1,279.4 L204.0,279.4 L188.2,272.8 L177.7,262.2 L165.8,255.6 L142.1,254.3 L123.6,263.6 L107.8,278.0 L94.7,282.0 L78.8,282.0 L59.1,274.1 L45.9,259.6 L39.3,238.5 L40.6,224.0 L47.2,208.2 L59.1,196.4 L64.4,185.8 L65.7,163.4 L60.4,150.2 L47.2,137.1 L40.6,125.2 L38.0,98.8 L44.6,81.7 L59.1,67.2 L76.2,60.6 L93.3,60.6 L110.5,67.2 L121.0,77.8 L132.9,84.4 L151.3,87.0 L171.1,80.4 L185.6,65.9 L196.1,60.6 L208.0,58.0 L229.1,60.6 L239.6,65.9 L251.5,77.8 L259.4,96.2 L259.4,114.7 L254.1,129.2 Z'},
+  {name:'星芒', file:'star',   size:[512,512],   bounds:[164,165,184,182], width:227, x:71, y:83, tilt:15, cardWidth:48,
+   outline:'M42.7,268.7 L68.6,179.9 L69.8,166.3 L36.5,57.7 L145.1,89.8 L153.7,89.8 L261.0,57.7 L231.4,160.1 L230.2,173.7 L263.5,282.3 L154.9,250.2 L146.3,250.2 L42.7,282.3 L39.0,282.3 Z'},
 ];
 const names = stampShapes.map(shape => shape.name);
 
@@ -131,14 +124,14 @@ function stampImage(shape) {
 }
 
 function setGuide(shape) {
-  for (const [name,value] of Object.entries(stampImage(shape))) {
-    $('guideShape').setAttribute(name,value);
-  }
+  const guide = $('guideShape');
+  guide.setAttribute('d',shape.outline);
+  guide.setAttribute('transform',`rotate(${shape.tilt} 150 170)`);
   setGuideColor('white');
 }
 
 function setGuideColor(color) {
-  $('guideColor').setAttribute('flood-color',color);
+  $('guideOutline').setAttribute('stroke',color);
 }
 
 const STABLE_MS = 550;
@@ -149,6 +142,7 @@ try { const value=JSON.parse(localStorage.getItem(PHOTO_KEY)||'{}'); if(value &&
 let active=0, arSystem=null, scanning=false, capturing=false, targetVisible=false;
 let stableTimer=null, finishTimer=null, sessionToken=0;
 let cameraZoom=1, pinch=null;
+let zoomTrack=null, failedZoomTrack=null, zoomPending=false, requestedZoom=null;
 
 function touchDistance(touches){
   return Math.hypot(touches[0].clientX-touches[1].clientX,
@@ -158,14 +152,50 @@ const camera=$('camera');
 camera.addEventListener('touchstart',event=>{
   if(!scanning || event.touches.length!==2)return;
   const distance=touchDistance(event.touches);
-  if(distance>0)pinch={distance,zoom:cameraZoom};
+  const track=arSystem?.video?.srcObject?.getVideoTracks()[0];
+  const range=track?.getCapabilities?.().zoom;
+  const nativeZoom=track!==failedZoomTrack && range?.max>range.min;
+  zoomTrack=nativeZoom ? track : null;
+  if(distance>0)pinch={distance,zoom:nativeZoom ? track.getSettings().zoom || 1 : cameraZoom,
+                      track:nativeZoom ? track : null,range};
 },{passive:true});
 camera.addEventListener('touchmove',event=>{
   if(!scanning || !pinch || event.touches.length!==2)return;
   if(event.cancelable)event.preventDefault();
-  cameraZoom=Math.max(1,Math.min(3,pinch.zoom*touchDistance(event.touches)/pinch.distance));
+  const zoom=pinch.zoom*touchDistance(event.touches)/pinch.distance;
+  if(pinch.track){
+    const {min,max,step}=pinch.range;
+    const clamped=Math.max(min,Math.min(max,zoom));
+    requestedZoom={track:pinch.track, value:step>0
+      ? Math.min(max,min+Math.round((clamped-min)/step)*step) : clamped};
+    void applyCameraZoom();
+    return;
+  }
+  cameraZoom=Math.max(1,Math.min(3,zoom));
   camera.style.setProperty('--camera-zoom',cameraZoom);
 },{passive:false});
+async function applyCameraZoom(){
+  if(zoomPending)return;
+  zoomPending=true;
+  try {
+    while(requestedZoom){
+      const {track,value}=requestedZoom;
+      requestedZoom=null;
+      if(track!==zoomTrack || track.readyState!=='live')continue;
+      try {
+        await track.applyConstraints({...track.getConstraints(), advanced:[{zoom:value}]});
+      } catch {
+        if(track===zoomTrack){
+          failedZoomTrack=track;
+          if(pinch?.track===track) pinch={...pinch,track:null,zoom:cameraZoom};
+          requestedZoom=null;
+        }
+      }
+    }
+  } finally {
+    zoomPending=false;
+  }
+}
 for(const type of ['touchend','touchcancel']){
   camera.addEventListener(type,()=>{pinch=null;});
 }
@@ -182,12 +212,18 @@ function render(){
   $('collection').replaceChildren();
   stampShapes.forEach((shape,i)=>{
     const b=document.createElement('button');b.className='stamp';
+    b.style.left=`${shape.x}%`;
+    b.style.top=`${shape.y}%`;
+    b.style.width=`${shape.cardWidth}%`;
+    b.style.setProperty('--tilt',`${shape.tilt}deg`);
+    const legacyPhoto=typeof stamps[i]==='string' && !/^data:image\/(webp|png);/.test(stamps[i]);
     b.setAttribute('aria-label',`${names[i]}：${stamps[i]?'已集點，點選可重新掃描':'尚未集點，開始尋找'}`);
     const image = Object.entries(stampImage(shape)).map(([key,value])=>`${key}="${value}"`).join(' ');
     b.innerHTML=`<svg viewBox="18 36 264 268" aria-hidden="true">${stamps[i]
-      ? `<defs><mask id="stamp-mask-${i}" mask-type="alpha"><image ${image}/></mask></defs>
+      ? legacyPhoto ? `<defs><mask id="stamp-mask-${i}" mask-type="alpha"><image ${image}/></mask></defs>
          <rect width="300" height="340" fill="#d9d9d9" mask="url(#stamp-mask-${i})"/>
          <image class="stamp-photo" width="300" height="340" mask="url(#stamp-mask-${i})" preserveAspectRatio="xMidYMid slice"/>`
+        : `<image class="stamp-photo" width="300" height="340"/>`
       : `<image ${image}/>`
     }</svg>`;
     if(stamps[i]) b.querySelector('.stamp-photo').setAttribute('href',stamps[i]);
@@ -304,14 +340,22 @@ function startARWithPreferredResolution(system){
   // the resulting video dimensions to initialize its tracker.
   const getUserMedia = media.getUserMedia;
   const originalDescriptor = Object.getOwnPropertyDescriptor(media, 'getUserMedia');
-  media.getUserMedia = constraints => getUserMedia.call(media, {
-    ...constraints,
-    video: {
-      ...constraints.video,
-      width: {ideal: 1280},
-      height: {ideal: 720},
-    },
-  });
+  media.getUserMedia = constraints => {
+    const preferred = {
+      ...constraints,
+      video: {
+        ...constraints.video,
+        width: {ideal: 1280},
+        height: {ideal: 720},
+      },
+    };
+    if(!media.getSupportedConstraints?.().zoom) return getUserMedia.call(media, preferred);
+    return getUserMedia.call(media, {...preferred, video:{...preferred.video,zoom:true}})
+      .catch(error=>{
+        if(!['NotAllowedError','OverconstrainedError','NotFoundError'].includes(error.name))throw error;
+        return getUserMedia.call(media, preferred);
+      });
+  };
   try {
     return system.start();
   } finally {
@@ -323,7 +367,7 @@ function startARWithPreferredResolution(system){
 async function openCamera(){
   const token=++sessionToken;
   clearTimers();scanning=false;capturing=false;targetVisible=false;
-  cameraZoom=1;pinch=null;camera.style.removeProperty('--camera-zoom');
+  cameraZoom=1;pinch=null;zoomTrack=null;failedZoomTrack=null;requestedZoom=null;camera.style.removeProperty('--camera-zoom');
   $('camera').hidden=false;$('scanFinish').hidden=true;
   $('retryScan').style.display='none';
   $('cameraTitle').textContent=`尋找${names[active]}`;
@@ -371,15 +415,27 @@ function onLost(targetIndex){
 function captureVideoFrame(video){
   if(!video||video.readyState<2||!video.videoWidth||!video.videoHeight)
     throw new Error('Camera frame is not ready');
-  const w=video.videoWidth,h=video.videoHeight,ratio=300/340;
-  let cropW=w,cropH=w/ratio;
-  if(cropH>h){cropH=h;cropW=h*ratio;}
-  cropW/=cameraZoom;cropH/=cameraZoom;
+  const preview=video.getBoundingClientRect();
+  const screenToGuide=$('guideShape').getScreenCTM()?.inverse();
+  if(!screenToGuide || !preview.width || !preview.height)throw new Error('Viewfinder is not ready');
   const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.floor(Math.min(810,cropW)));
-  canvas.height=Math.max(1,Math.floor(Math.min(918,cropH)));
-  canvas.getContext('2d').drawImage(video,(w-cropW)/2,(h-cropH)/2,cropW,cropH,0,0,canvas.width,canvas.height);
-  return canvas.toDataURL('image/jpeg',.85);
+  const context=canvas.getContext('2d');
+  const outline=new Path2D(stampShapes[active].outline);
+
+  function draw(scale){
+    canvas.width=300*scale;
+    canvas.height=340*scale;
+    context.scale(scale,scale);
+    context.clip(outline);
+    context.transform(screenToGuide.a,screenToGuide.b,screenToGuide.c,screenToGuide.d,
+                      screenToGuide.e,screenToGuide.f);
+    context.drawImage(video,preview.left,preview.top,preview.width,preview.height);
+  }
+  draw(2);
+  const photo=canvas.toDataURL('image/webp',.87);
+  if(photo.length<=500000)return photo;
+  draw(1);
+  return canvas.toDataURL('image/webp',.87);
 }
 function captureAutomatically(){
   capturing=true;
