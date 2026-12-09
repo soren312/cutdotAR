@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf9f6"><title>CUTDOT｜尋找形狀，收藏展場</title><script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <style>*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:#272821;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}button,a,label{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #dc588b;outline-offset:5px}main{max-width:440px;margin:auto;background:#faf9f6;min-height:100dvh;padding:0 25px}header{height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d9d1}header>span{font-size:11px;line-height:1.5;letter-spacing:1.5px}.logo{display:block;width:clamp(111px,33vw,142px);mix-blend-mode:multiply}
 .logo svg{display:block;width:100%;height:auto}.intro{padding-top:35px}.eyebrow{font-size:13px;color:#6c6d62;margin:0}h1{font-size:28px;letter-spacing:1px;margin:7px 0 0;display:flex;justify-content:space-between;align-items:center}h1 span{font-size:14px;border:1px solid #c8ccbc;border-radius:24px;padding:3px 13px;letter-spacing:2px;font-weight:500}.intro>p:last-child{color:#717265;font-size:14px;margin-top:6px}.collection{aspect-ratio:881 / 1284;position:relative;margin-top:14px}
 .stamp{position:absolute;border:0;padding:0;background:transparent;width:45%;aspect-ratio:264/268;transition:transform .2s;transform:translate(-50%,-50%) rotate(var(--tilt))}
 .stamp:active{transform:translate(-50%,-50%) rotate(var(--tilt)) scale(.96)}
-.stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.stamp{pointer-events:none}
+.stamp svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stamp .stamp-hit{pointer-events:fill;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.stamp{transition:none}}.progress{height:3px;background:#dfdfd6;margin-top:15px}.progress i{height:3px;display:block;background:#de6290;width:0;transition:width .4s}.status{font-size:13px;color:#686b5c;margin:12px 0 45px}.text-section{border-top:1px solid #d4d5ca;padding:30px 0}.tag{font-size:10px;letter-spacing:2px;color:#7c8069}h2{font-size:22px;line-height:1.55;margin:8px 0 20px}ol{list-style:none;padding:0;counter-reset:steps}li{padding-left:37px;position:relative;margin:22px 0}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;width:24px;height:24px;background:#e9ecd9;border-radius:50%;text-align:center;font-size:13px}li p{font-size:14px;color:#73756c;margin:3px 0}aside{background:#efeee8;padding:13px 15px;border-radius:8px;font-size:13px;color:#66695d}.text-section>p{font-size:15px;color:#6d7064}footer{padding:20px 0 32px;border-top:1px solid #d4d5ca;font-size:11px;color:#7b7e73}footer button{float:right;background:none;border:0;color:#696e5c;font-size:12px;text-decoration:underline}footer p{clear:both;padding-top:10px}#camera{position:fixed;inset:0;max-width:440px;margin:auto;background:#191b17;color:white;z-index:5;overflow:hidden}#camera[hidden]{visibility:hidden;pointer-events:none}#camera a-scene{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0}
 #camera{touch-action:none}
-#camera video{z-index:0;scale:var(--camera-zoom,1)}
+#camera video{scale:var(--camera-zoom,1)}
 #camera .viewfinder{z-index:2;pointer-events:none}
 #camera .camera-bottom{z-index:3;pointer-events:none}
 #camera .camera-bottom button{pointer-events:auto}
@@ -17,16 +18,35 @@
 .camera-top .prototype{white-space:nowrap}
 #scanStatus{font-size:13px;margin-top:8px;color:#e8edce}
 #retryScan{display:none;margin:10px auto 0;border:1px solid #fff8;border-radius:99px;padding:8px 16px;background:#ffffff26;color:white}
-#scanFinish{position:absolute;inset:0;background:#131a16db;display:grid;place-items:center;z-index:8;animation:soft-fade .2s ease}
+#scanFinish{position:absolute;inset:0;background:#292a25;display:grid;place-items:center;z-index:8}
 #scanFinish[hidden]{display:none}
-.finish-card{width:min(84%,340px);padding:30px 20px;text-align:center;background:#faf9f6;border-radius:22px;color:#2c3025;box-shadow:0 12px 44px #0006;animation:finish-pop .48s cubic-bezier(.16,1.7,.4,1)}
-.finish-star{font-size:69px;color:#e86496;line-height:1.2;animation:finish-spin .6s ease-out}
-.finish-card h2{font-size:24px;margin:5px 0 0}
-.finish-card p{font-size:14px;color:#5f6356;margin:7px 0 0}
-@keyframes soft-fade{from{opacity:0}to{opacity:1}}
-@keyframes finish-pop{from{transform:translateY(26px) scale(.87);opacity:0}to{transform:none;opacity:1}}
-@keyframes finish-spin{from{transform:rotate(-45deg) scale(.4)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.finish-card,.finish-star,#scanFinish{animation:none}}
+#finishPreview{position:absolute;inset:0;width:100%;height:100%}
+#finishText{position:absolute;bottom:9%;margin:0;color:#fff;text-align:center}
+.press-tool{
+  position:absolute;top:50%;left:50%;width:min(52%,230px);aspect-ratio:1;
+  border:6px solid #c9cec8;border-radius:50%;background:linear-gradient(135deg,#f6f5ed,#c0c4b9);
+  box-shadow:0 17px 24px #0008,inset 0 0 0 5px #fff8;
+  display:grid;place-items:center;opacity:0;
+}
+.press-tool::after{
+  content:"";width:65%;aspect-ratio:1;border-radius:50%;border:2px solid #c16589;
+  background:radial-gradient(circle at 32% 25%,#f8bed2,#df86a8 56%,#be5f86);
+  box-shadow:0 4px 0 #9d566f,inset 0 2px 4px #fff8;
+}
+#scanFinish:not([hidden]) .press-tool{animation:press-cycle 1.45s ease-in-out both}
+#scanFinish:not([hidden]) #finishPhoto{animation:reveal-photo 1.45s linear both}
+@keyframes press-cycle{
+  0%{transform:translate(75%,-135%) rotate(24deg) scale(1.08);opacity:0}
+  12%{opacity:1}
+  36%,48%{transform:translate(-50%,-50%) rotate(0) scale(1.06);opacity:1}
+  61%,68%{transform:translate(-50%,-50%) scale(.93);box-shadow:0 2px 4px #0009;opacity:1}
+  79%{transform:translate(-50%,-50%) scale(1.06);opacity:1}
+  100%{transform:translate(80%,22%) rotate(26deg) scale(1.08);opacity:0}
+}
+@keyframes reveal-photo{0%,62%{opacity:0}76%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #scanFinish:not([hidden]) .press-tool,#scanFinish:not([hidden]) #finishPhoto{animation:none}
+}
 dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);width:340px;background:#faf9f6;color:#272821}dialog::backdrop{background:#0008}dialog p{font-size:15px}dialog button{width:100%;border-radius:24px;padding:10px;margin-top:10px;border:1px solid #c9cbbb;background:transparent}dialog button:first-of-type{background:#dce7b3;border:0}
 /* 手機版 AR 相機全螢幕修正（2026-12-07）
    MindAR 會以 a-scene 的父容器 #arSceneHost 計算影像大小；
@@ -51,7 +71,12 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
 }
 #arSceneHost > video {
   z-index: 1 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   max-width: none !important;
+  object-fit: cover;
+  object-position: center;
 }
 #arSceneHost .a-canvas {background: transparent !important;}
 #arSceneHost .a-enter-vr,
@@ -91,7 +116,11 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
     <p class="note">不需按拍照按鈕，照片只儲存於此裝置</p>
   </div>
   <div id="scanFinish" hidden role="status" aria-live="polite">
-    <div class="finish-card"><div class="finish-star" aria-hidden="true">✳</div><h2 id="finishTitle">集點成功！</h2><p id="finishText">展場片段已收藏</p></div>
+    <svg id="finishPreview" viewBox="0 0 300 340" aria-hidden="true">
+      <image id="finishPhoto" width="300" height="340"/>
+    </svg>
+    <div class="press-tool" aria-hidden="true"></div>
+    <p id="finishText"></p>
   </div>
 </section>
 <dialog id="saved"><h2>已經收藏這個形狀</h2><p>重新掃描後會覆蓋舊照片，集點數不會增加。</p><button id="retake">重新掃描更新照片</button><button id="cancel">保留原本照片</button></dialog><script src="./scan-targets.js"></script>
@@ -99,13 +128,13 @@ dialog{border:0;border-radius:16px;padding:26px;max-width:calc(100% - 40px);widt
 // Source image dimensions and visible alpha bounds, used to size the supplied art by its silhouette.
 const stampShapes = [
   {name:'拱門', file:'arch',   size:[1068,1067], bounds:[348,372,372,323], width:228, x:30, y:20, tilt:6, cardWidth:44,
-   outline:'M36.0,224.2 L36.0,167.9 L38.5,153.8 L44.6,136.0 L58.1,113.9 L72.8,98.6 L91.2,85.7 L107.1,78.4 L133.5,71.6 L161.0,71.0 L179.4,74.1 L199.0,80.8 L221.1,93.7 L238.9,110.2 L251.7,128.6 L257.9,142.1 L261.5,153.8 L264.0,167.9 L264.0,269.0 L36.0,269.0 Z'},
+   outline:'M36,269 V174 C36,116 86,70.5 150,70.5 C214,70.5 264,116 264,174 V269 Z'},
   {name:'花朵', file:'flower', size:[1067,1067], bounds:[319,319,429,429], width:219, x:74, y:41, tilt:0, cardWidth:49,
-   outline:'M203.3,92.7 L236.0,83.0 L237.0,83.5 L222.7,131.5 L236.0,134.0 L246.2,140.1 L253.9,148.8 L259.0,161.6 L259.5,172.8 L258.5,178.9 L251.8,192.2 L245.2,198.8 L236.5,203.9 L229.9,206.0 L222.2,206.5 L237.0,256.5 L188.5,242.7 L186.5,254.5 L178.8,267.2 L171.7,273.4 L166.1,276.4 L152.3,279.5 L144.6,279.0 L137.0,276.9 L126.8,270.8 L121.7,265.7 L117.1,258.6 L114.0,249.4 L113.5,242.2 L63.5,256.5 L77.3,208.0 L66.0,206.5 L54.8,200.4 L46.1,190.7 L41.5,180.0 L40.5,171.8 L41.5,161.6 L48.2,147.8 L54.8,141.2 L64.5,135.5 L72.7,133.5 L77.8,133.5 L63.5,83.0 L112.0,97.3 L112.0,92.7 L114.0,84.5 L119.1,75.3 L123.7,70.2 L129.8,65.6 L139.5,61.5 L153.3,60.5 L158.9,61.5 L168.6,65.6 L177.3,72.8 L184.5,84.5 L186.5,92.2 L186.5,97.8 Z'},
+   outline:'M112,97 C112,77 129,60.5 149.5,60.5 C170,60.5 187,77 187,97 L236.5,83.5 222.5,132 C243,132 259.5,149 259.5,169.5 C259.5,190 243,207 222.5,207 L236.5,256.5 188,242.5 C188,263 171,279.5 150.5,279.5 C130,279.5 113,263 113,242.5 L63.5,256.5 77.5,208 C57,208 40.5,191 40.5,170.5 C40.5,150 57,133 77.5,133 L63.5,83.5 Z'},
   {name:'拼片', file:'puzzle', size:[512,512],   bounds:[178,163,170,170], width:224, x:27, y:63, tilt:-14, cardWidth:47,
-   outline:'M246.2,137.1 L235.6,152.9 L233.0,172.6 L237.0,187.1 L258.0,213.5 L262.0,237.2 L256.7,255.6 L240.9,272.8 L225.1,279.4 L204.0,279.4 L188.2,272.8 L177.7,262.2 L165.8,255.6 L142.1,254.3 L123.6,263.6 L107.8,278.0 L94.7,282.0 L78.8,282.0 L59.1,274.1 L45.9,259.6 L39.3,238.5 L40.6,224.0 L47.2,208.2 L59.1,196.4 L64.4,185.8 L65.7,163.4 L60.4,150.2 L47.2,137.1 L40.6,125.2 L38.0,98.8 L44.6,81.7 L59.1,67.2 L76.2,60.6 L93.3,60.6 L110.5,67.2 L121.0,77.8 L132.9,84.4 L151.3,87.0 L171.1,80.4 L185.6,65.9 L196.1,60.6 L208.0,58.0 L229.1,60.6 L239.6,65.9 L251.5,77.8 L259.4,96.2 L259.4,114.7 L254.1,129.2 Z'},
+   outline:'M246.20,137.10 C243.12,141.05 237.80,146.98 235.60,152.90 C233.40,158.82 232.77,166.90 233.00,172.60 C233.23,178.30 232.83,180.28 237.00,187.10 C241.17,193.92 253.83,205.15 258.00,213.50 C262.17,221.85 262.22,230.18 262.00,237.20 C261.78,244.22 260.22,249.67 256.70,255.60 C253.18,261.53 246.17,268.83 240.90,272.80 C235.63,276.77 231.25,278.30 225.10,279.40 C218.95,280.50 210.15,280.50 204.00,279.40 C197.85,278.30 192.58,275.67 188.20,272.80 C183.82,269.93 181.43,265.07 177.70,262.20 C173.97,259.33 171.73,256.92 165.80,255.60 C159.87,254.28 149.13,252.97 142.10,254.30 C135.07,255.63 129.32,259.65 123.60,263.60 C117.88,267.55 112.62,274.93 107.80,278.00 C102.98,281.07 99.53,281.33 94.70,282.00 C89.87,282.67 84.73,283.32 78.80,282.00 C72.87,280.68 64.58,277.83 59.10,274.10 C53.62,270.37 49.20,265.53 45.90,259.60 C42.60,253.67 40.18,244.43 39.30,238.50 C38.42,232.57 39.28,229.05 40.60,224.00 C41.92,218.95 44.12,212.80 47.20,208.20 C50.28,203.60 56.23,200.13 59.10,196.40 C61.97,192.67 63.30,191.30 64.40,185.80 C65.50,180.30 66.37,169.33 65.70,163.40 C65.03,157.47 63.48,154.58 60.40,150.20 C57.32,145.82 50.50,141.27 47.20,137.10 C43.90,132.93 42.13,131.58 40.60,125.20 C39.07,118.82 37.33,106.05 38.00,98.80 C38.67,91.55 41.08,86.97 44.60,81.70 C48.12,76.43 53.83,70.72 59.10,67.20 C64.37,63.68 70.50,61.70 76.20,60.60 C81.90,59.50 87.58,59.50 93.30,60.60 C99.02,61.70 105.88,64.33 110.50,67.20 C115.12,70.07 117.27,74.93 121.00,77.80 C124.73,80.67 127.85,82.87 132.90,84.40 C137.95,85.93 144.93,87.67 151.30,87.00 C157.67,86.33 165.38,83.92 171.10,80.40 C176.82,76.88 181.43,69.20 185.60,65.90 C189.77,62.60 192.37,61.92 196.10,60.60 C199.83,59.28 202.50,58.00 208.00,58.00 C213.50,58.00 223.83,59.28 229.10,60.60 C234.37,61.92 235.87,63.03 239.60,65.90 C243.33,68.77 248.20,72.75 251.50,77.80 C254.80,82.85 258.08,90.05 259.40,96.20 C260.72,102.35 260.28,109.20 259.40,114.70 C258.52,120.20 256.30,125.47 254.10,129.20 C251.90,132.93 249.28,133.15 246.20,137.10 Z'},
   {name:'星芒', file:'star',   size:[512,512],   bounds:[164,165,184,182], width:227, x:71, y:83, tilt:15, cardWidth:48,
-   outline:'M42.7,268.7 L68.6,179.9 L69.8,166.3 L36.5,57.7 L145.1,89.8 L153.7,89.8 L261.0,57.7 L231.4,160.1 L230.2,173.7 L263.5,282.3 L154.9,250.2 L146.3,250.2 L42.7,282.3 L39.0,282.3 Z'},
+   outline:'M36.5,57.7 L150,91.1 261,57.7 229.3,168.8 263.5,282.3 150,248.9 39,282.3 70.7,171.2 Z'},
 ];
 const names = stampShapes.map(shape => shape.name);
 
@@ -126,7 +155,6 @@ function stampImage(shape) {
 function setGuide(shape) {
   const guide = $('guideShape');
   guide.setAttribute('d',shape.outline);
-  guide.setAttribute('transform',`rotate(${shape.tilt} 150 170)`);
   setGuideColor('white');
 }
 
@@ -219,13 +247,13 @@ function render(){
     const legacyPhoto=typeof stamps[i]==='string' && !/^data:image\/(webp|png);/.test(stamps[i]);
     b.setAttribute('aria-label',`${names[i]}：${stamps[i]?'已集點，點選可重新掃描':'尚未集點，開始尋找'}`);
     const image = Object.entries(stampImage(shape)).map(([key,value])=>`${key}="${value}"`).join(' ');
-    b.innerHTML=`<svg viewBox="18 36 264 268" aria-hidden="true">${stamps[i]
+    b.innerHTML=`<svg viewBox="18 36 264 268" aria-hidden="true"><defs><clipPath id="stamp-clip-${i}"><path d="${shape.outline}"/></clipPath></defs>${stamps[i]
       ? legacyPhoto ? `<defs><mask id="stamp-mask-${i}" mask-type="alpha"><image ${image}/></mask></defs>
          <rect width="300" height="340" fill="#d9d9d9" mask="url(#stamp-mask-${i})"/>
          <image class="stamp-photo" width="300" height="340" mask="url(#stamp-mask-${i})" preserveAspectRatio="xMidYMid slice"/>`
-        : `<image class="stamp-photo" width="300" height="340"/>`
+        : `<image class="stamp-photo" width="300" height="340" clip-path="url(#stamp-clip-${i})"/>`
       : `<image ${image}/>`
-    }</svg>`;
+    }<path class="stamp-hit" d="${shape.outline}" fill="transparent"/></svg>`;
     if(stamps[i]) b.querySelector('.stamp-photo').setAttribute('href',stamps[i]);
     b.onclick=()=>{active=i;if(stamps[i])$('saved').showModal();else openCamera();};
     $('collection').append(b);
@@ -256,21 +284,26 @@ async function loadTargetImage(source){
   await image.decode();
   return image;
 }
-async function prepareTarget(){
+async function prepareTarget(allowCompile=true){
   if(targetURL) return targetURL;
-  if(loadingTarget) return loadingTarget;
+  if(loadingTarget){
+    const url=await loadingTarget;
+    return url || (allowCompile ? prepareTarget() : null);
+  }
   loadingTarget=(async()=>{
     try{
-      const response=await fetch(`./${compiledTargetFile}`,{cache:'no-cache'});
+      const response=await fetch(`./${compiledTargetFile}`);
       if(response.ok){
         const contentType=response.headers.get('content-type')||'';
         if(!contentType.includes('text/html')){
-          targetURL=`./${compiledTargetFile}`;
+          targetURL=URL.createObjectURL(await response.blob());
           return targetURL;
         }
       }
     }catch(e){/* continue with local image compilation */}
-    const Compiler=window.MINDAR?.IMAGE?.Compiler;
+    if(!allowCompile)return null;
+    const {Compiler: exportedCompiler}=await import('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js');
+    const Compiler=exportedCompiler || window.MINDAR?.IMAGE?.Compiler;
     if(!Compiler) throw new Error('MindAR Compiler did not load');
     showTargetProgress('第一次使用：正在建立圖案辨識資料…');
     const compiler=new Compiler();
@@ -380,10 +413,13 @@ async function openCamera(){
     if(token!==sessionToken)return;
     arSystem=$('arScene').systems['mindar-image-system'];
     if(!arSystem)throw new Error('No MindAR image system');
-    await startARWithPreferredResolution(arSystem);
-    if(token!==sessionToken){stopAR();return;}
-    scanning=true;
-    resetIndicator();
+    const scene=$('arScene');
+    scene.addEventListener('arReady',()=>{
+      if(token!==sessionToken)return;
+      scanning=true;
+      resetIndicator();
+    },{once:true});
+    startARWithPreferredResolution(arSystem);
   }catch(err){
     if(token!==sessionToken)return;
     scanning=false;
@@ -416,6 +452,11 @@ function captureVideoFrame(video){
   if(!video||video.readyState<2||!video.videoWidth||!video.videoHeight)
     throw new Error('Camera frame is not ready');
   const preview=video.getBoundingClientRect();
+  const fit=Math.max(preview.width/video.videoWidth,preview.height/video.videoHeight);
+  const width=video.videoWidth*fit;
+  const height=video.videoHeight*fit;
+  const left=preview.left+(preview.width-width)/2;
+  const top=preview.top+(preview.height-height)/2;
   const screenToGuide=$('guideShape').getScreenCTM()?.inverse();
   if(!screenToGuide || !preview.width || !preview.height)throw new Error('Viewfinder is not ready');
   const canvas=document.createElement('canvas');
@@ -429,7 +470,7 @@ function captureVideoFrame(video){
     context.clip(outline);
     context.transform(screenToGuide.a,screenToGuide.b,screenToGuide.c,screenToGuide.d,
                       screenToGuide.e,screenToGuide.f);
-    context.drawImage(video,preview.left,preview.top,preview.width,preview.height);
+    context.drawImage(video,left,top,width,height);
   }
   draw(2);
   const photo=canvas.toDataURL('image/webp',.87);
@@ -437,6 +478,36 @@ function captureVideoFrame(video){
   draw(1);
   return canvas.toDataURL('image/webp',.87);
 }
+function placePhotoOnCard(photo,source,index){
+  const stamp=$('collection').children[index];
+  const bounds=stamp.getBoundingClientRect();
+  if(bounds.bottom>innerHeight || bounds.top<0)stamp.scrollIntoView({block:'center'});
+  const slot=stamp.querySelector('svg');
+  const matrix=slot.getScreenCTM();
+  if(!matrix || !source.width)return;
+
+  const flyingPhoto=new Image();
+  flyingPhoto.src=photo;
+  flyingPhoto.alt='';
+  Object.assign(flyingPhoto.style,{
+    position:'fixed',inset:'0 auto auto 0',width:`${source.width}px`,
+    height:`${source.height}px`,transformOrigin:'0 0',zIndex:'10',pointerEvents:'none',
+  });
+  const destination=matrix.scale(300/source.width,340/source.height);
+  const cardPhoto=stamp.querySelector('.stamp-photo');
+  cardPhoto.style.opacity='0';
+  document.body.append(flyingPhoto);
+  const animation=flyingPhoto.animate([
+    {transform:`translate(${source.left}px,${source.top}px)`},
+    {transform:destination.toString()},
+  ],{duration:380,easing:'ease-in-out',fill:'both'});
+  function finish(){
+    flyingPhoto.remove();
+    cardPhoto.style.removeProperty('opacity');
+  }
+  animation.finished.then(finish,finish);
+}
+
 function captureAutomatically(){
   capturing=true;
   try{
@@ -448,15 +519,20 @@ function captureAutomatically(){
     stamps=next;
     // Immediately freeze the detector by stopping camera; show success animation.
     scanning=false;targetVisible=false;stopAR();
-    $('finishTitle').textContent=replacing?'照片更新成功！':'集點成功！';
-    $('finishText').textContent=replacing?'已替換這個圖形的照片，集點數維持不變。':`${names[active]}已自動收藏進集點卡。`;
+    $('finishPhoto').setAttribute('href',photo);
+    $('finishText').textContent=replacing?'照片更新成功！':'集點成功！';
     $('scanFinish').hidden=false;
     const token=sessionToken;
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     finishTimer=setTimeout(()=>{
       finishTimer=null;
       if(token!==sessionToken)return;
-      closeCamera();render();window.scrollTo({top:0,behavior:'smooth'});
-    },1700);
+      const source=$('finishPhoto').getBoundingClientRect();
+      const index=active;
+      closeCamera();
+      render();
+      if(!reducedMotion) placePhotoOnCard(photo,source,index);
+    },reducedMotion ? 500 : 1600);
   }catch(err){
     console.error('Auto capture error',err);
     capturing=false;
@@ -481,4 +557,5 @@ window.addEventListener('pagehide',()=>{
 });
 $('demoNotice').hidden=!isSharedTarget;
 render();
+void prepareTarget(false).catch(()=>{});
 </script></body></html>
